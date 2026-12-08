@@ -1,0 +1,295 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: "Outfit";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("/fonts/outfit-500.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Noto Sans Devanagari";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("/fonts/noto-deva-400.woff2") format("woff2");
+  unicode-range: U+0900-097F, U+1CD0-1CF9, U+200C-200D, U+20A8, U+20B9, U+25CC,
+    U+A830-A839, U+A8E0-A8FF;
+}
+
+@theme {
+  --font-sans: "Outfit", "Noto Sans Devanagari", "Noto Sans", sans-serif;
+  --color-canvas: #e4e8f6;
+  --color-bg: #f4f6fc;
+  --color-surface: #ffffff;
+  --color-ink: #171433;
+  --color-muted: #5c6178;
+  --color-primary: #5b35f5;
+  --color-primary-soft: #efeaff;
+  --color-accent: #1d4ed8;
+  --color-accent-soft: #e7efff;
+  --color-line: #e2e6f2;
+  --color-danger: #b4233c;
+  --color-on-primary: #ffffff;
+  --shadow-card: 0 1px 2px rgb(23 20 51 / 0.04), 0 10px 28px rgb(43 37 120 / 0.06);
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    color-scheme: light;
+    background: var(--color-bg);
+    color: var(--color-ink);
+  }
+
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    font-family: var(--font-sans);
+    background: var(--color-bg);
+    color: var(--color-ink);
+    line-height: 1.5;
+  }
+
+  button:not(:disabled),
+  [role="button"]:not(:disabled),
+  a {
+    cursor: pointer;
+  }
+
+  input,
+  select,
+  textarea {
+    font: inherit;
+    color: inherit;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    background: color-mix(in srgb, var(--color-primary) 22%, white);
+  }
+}
+
+@layer components {
+  .app-frame {
+    position: relative;
+    margin-inline: auto;
+    min-height: 100dvh;
+    width: 100%;
+    max-width: 30rem;
+    background: var(--color-bg);
+  }
+
+  .app-pad {
+    padding-bottom: calc(1.5rem + env(safe-area-inset-bottom));
+  }
+
+  .app-pad-ad {
+    padding-bottom: calc(5.25rem + env(safe-area-inset-bottom));
+  }
+
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: color-mix(in srgb, var(--color-bg) 86%, transparent);
+    backdrop-filter: blur(14px);
+    padding-top: env(safe-area-inset-top);
+  }
+
+  .card {
+    border: 1px solid var(--color-line);
+    background: var(--color-surface);
+    border-radius: 1.25rem;
+    box-shadow: var(--shadow-card);
+  }
+
+  .field {
+    height: 3rem;
+    width: 100%;
+    border-radius: 0.9rem;
+    border: 1px solid var(--color-line);
+    background: var(--color-surface);
+    padding-inline: 0.9rem;
+    color: var(--color-ink);
+  }
+
+  .field:focus {
+    border-color: var(--color-primary);
+    outline: 2px solid color-mix(in srgb, var(--color-primary) 35%, transparent);
+    outline-offset: 0;
+  }
+
+  .btn {
+    display: inline-flex;
+    min-height: 3rem;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border-radius: 0.95rem;
+    padding-inline: 1rem;
+    font-weight: 600;
+    transition: scale 150ms ease-out, background-color 150ms ease-out;
+  }
+
+  .btn:active:not(:disabled) {
+    scale: 0.96;
+  }
+
+  .btn:disabled {
+    opacity: 0.55;
+  }
+
+  .btn-primary {
+    background: var(--color-primary);
+    color: var(--color-on-primary);
+  }
+
+  .btn-primary:hover:not(:disabled) {
+    background: color-mix(in srgb, var(--color-primary) 88%, black);
+  }
+
+  .btn-ghost {
+    background: var(--color-surface);
+    color: var(--color-ink);
+    border: 1px solid var(--color-line);
+  }
+
+  .icon-btn {
+    display: inline-flex;
+    height: 2.75rem;
+    width: 2.75rem;
+    align-items: center;
+    justify-content: center;
+    border-radius: 0.9rem;
+    color: var(--color-ink);
+    transition: scale 150ms ease-out, background-color 150ms ease-out;
+  }
+
+  .icon-btn:hover {
+    background: var(--color-primary-soft);
+  }
+
+  .icon-btn:active {
+    scale: 0.96;
+  }
+
+  .chip {
+    display: inline-flex;
+    min-height: 2.75rem;
+    align-items: center;
+    justify-content: center;
+    border-radius: 999px;
+    padding-inline: 0.9rem;
+    font-weight: 600;
+    font-size: 0.925rem;
+    color: var(--color-ink);
+    background: var(--color-surface);
+    border: 1px solid var(--color-line);
+    transition: scale 150ms ease-out, background-color 150ms ease-out, color 150ms ease-out;
+  }
+
+  .chip[aria-pressed="true"] {
+    background: var(--color-primary);
+    color: var(--color-on-primary);
+    border-color: transparent;
+  }
+
+  .chip:active {
+    scale: 0.96;
+  }
+
+  .tap {
+    transition: scale 150ms ease-out;
+  }
+
+  .tap:active {
+    scale: 0.96;
+  }
+
+  .on-primary-muted {
+    color: color-mix(in srgb, var(--color-on-primary) 80%, transparent);
+  }
+
+  .ad-slot {
+    position: fixed;
+    z-index: 30;
+    left: 50%;
+    bottom: 0;
+    width: 100%;
+    max-width: 30rem;
+    transform: translateX(-50%);
+    border-top: 1px solid var(--color-line);
+    background: var(--color-surface);
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+
+  .tool-grid > .rise:nth-child(1) { animation-delay: 0ms; }
+  .tool-grid > .rise:nth-child(2) { animation-delay: 35ms; }
+  .tool-grid > .rise:nth-child(3) { animation-delay: 70ms; }
+  .tool-grid > .rise:nth-child(4) { animation-delay: 105ms; }
+  .tool-grid > .rise:nth-child(5) { animation-delay: 140ms; }
+  .tool-grid > .rise:nth-child(6) { animation-delay: 175ms; }
+  .tool-grid > .rise:nth-child(7) { animation-delay: 210ms; }
+
+  .rise {
+    animation: rise 420ms cubic-bezier(0.2, 0, 0, 1) both;
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (min-width: 520px) {
+  body {
+    background: var(--color-canvas);
+  }
+
+  .app-frame {
+    box-shadow: 0 0 0 1px var(--color-line);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rise {
+    animation: none;
+  }
+
+  .btn,
+  .icon-btn,
+  .chip,
+  .tap {
+    transition: none;
+  }
+
+  .btn:active,
+  .icon-btn:active,
+  .chip:active,
+  .tap:active {
+    scale: 1;
+  }
+}
